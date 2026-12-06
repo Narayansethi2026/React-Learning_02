@@ -1,16 +1,44 @@
-# React + Vite
+# React State Management - Learning Lab 🧠⚛️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to my **React State Management Learning Repository**! This repo is dedicated to understanding and implementing different state management techniques in React, from basic Hooks to advanced libraries like Redux.
 
-Currently, two official plugins are available:
+Yahan main apne daily learning code, practice components, aur mini-projects push karta hoon jo state management ko samajhne me help karte hain.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 📚 Topics Covered (Learning Roadmap)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Yahan tak ka safar complete ho chuka hai ya chal raha hai:
 
-## Expanding the ESLint configuration
+- [x] **Local State** - `useState` Hook ke basics
+- [x] **Lifting State Up** - Parent-child components ke beech data sharing
+- [x] **Context API** - Prop drilling se bachne ke liye global state
+- [x] **useReducer Hook** - Complex state logic handle karna (e.g., Task Reducer)
+- [ ] **Redux Toolkit** - Industry standard state management (In Progress 🚧)
+- [ ] **Zustand / Recoil** - Lightweight alternatives (Future learning)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ Tech Stack & Tools
+
+- **Frontend:** React.js (Vite)
+- **State Management:** React Hooks (`useState`, `useReducer`), Context API, Redux (practicing)
+- **Styling:** CSS3 (Flexbox, Grid)
+- **Version Control:** Git & GitHub
+
+---
+
+## 📂 Current Project Structure
+
+Ye folder structure dikhata hai ki humne state management ke liye code kaise organize kiya hai:
+
+```text
+src/
+├── components/          # UI Components (Navbar, Home, Login, TaskList, etc.)
+├── context/             # Context API files (if used)
+├── reducers/            # Reducers for useReducer / Redux
+│   └── taskReducer.js   # Handles actions like ADD_TASK, DELETE_TASK, SET_FILTER
+├── store/               # Redux store configuration (if using Redux Toolkit)
+├── App.jsx              # Main component connecting everything
+├── main.jsx             # React entry point (wrapped with Provider if needed)
+└── index.css            # Global styles

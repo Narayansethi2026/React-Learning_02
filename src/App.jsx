@@ -1,43 +1,36 @@
-import React, { useState } from 'react';
-import './App.css';
-import Navbar from './components/Navbar';
-import Home from './components/Home';
-import Login from './components/Login';
-import Footer from './components/Footer';
+import { useEffect, useState } from "react";
 
-function App() {
-  const [page, setPage] = useState('home');
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+export default function App() {
+  // 1. Yahan [] lagana zaroori tha
+  const [usersData, setUserData] = useState([]); 
 
-  const handleLoginSuccess = () => {
-    setIsLoggedIn(true);
-    setPage('home');
-  };
+  useEffect(() => {
+    getUserData();
+  }, []);
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setPage('home');
-  };
+  async function getUserData() {
+    const url = "https://dummyjson.com/users";
+    let response = await fetch(url);
+    response = await response.json();
+    console.log(response);
+    
+    // 2. Yahan .users lagana zaroori tha
+    setUserData(response.users); 
+  }
 
   return (
-    <div className="app-container">
-      <Navbar
-        setPage={setPage}
-        isLoggedIn={isLoggedIn}
-        handleLogout={handleLogout}
-      />
-
-      <main className="main-content">
-        {page === 'home' ? (
-          <Home isLoggedIn={isLoggedIn} setPage={setPage} />
-        ) : (
-          <Login onLoginSuccess={handleLoginSuccess} />
-        )}
-      </main>
-
-      <Footer />
+    <div>
+      <h1>fetch data from API</h1>
+      <h3>hello sir</h3>
+      
+      {/* 3. Ye map wala part add karna tha screen par dikhane ke liye */}
+      {usersData.map((user) => (
+        <div key={user.id} style={{ border: "1px solid gray", margin: "10px", padding: "10px" }}>
+          <h4>{user.firstName} {user.lastName}</h4>
+          <p>{user.age}</p>
+        </div>
+      ))}
+      
     </div>
-  );
+  )
 }
-
-export default App;

@@ -1,23 +1,22 @@
-import { use, useEffect, useState } from "react";
 
-function App() {
+import { useEffect, useState } from "react";
 
- const [counter,setCounter]=useState(0);
+export default function Example() {
+  const [count, setCount] = useState(0);
 
- useEffect(()=>{
-  callOnce();
- }, [])
-  function callOnce() {
-    console.log("callOnce function called");
-  }
+  useEffect(() => {
+    console.log("ye screen par render hone ke baad chala");
 
- 
+    return () => {
+      console.log("ye tab chala jab componet screen par aata hai");
+
+    };
+  }, []);
+
   return (
     <div>
-      <h2> learning useEffect hooks</h2>
-      <button onClick={()=> setCounter(counter+1)}>counter {counter}</button>
+      <h1> count: {count}</h1>
+      <button onclick={() => setCount(count + 1)}>increase</button>
     </div>
-  )
-
+  );
 }
-export default App;

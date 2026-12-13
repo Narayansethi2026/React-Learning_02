@@ -1,22 +1,45 @@
+import React from 'react';
+import IDCard from './components/IDCard';
 
-import { useEffect, useState } from "react";
-
-export default function Example() {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    console.log("ye screen par render hone ke baad chala");
-
-    return () => {
-      console.log("ye tab chala jab componet screen par aata hai");
-
-    };
-  }, []);
-
+export default function App() {
   return (
-    <div>
-      <h1> count: {count}</h1>
-      <button onclick={() => setCount(count + 1)}>increase</button>
+    // Dark background taaki glass effect chamke
+    <div style={{
+      backgroundColor: '#0f172a', 
+      minHeight: '100vh', 
+      display: 'flex', 
+      flexDirection: 'column',
+      alignItems: 'center', 
+      justifyContent: 'center',
+      gap: '30px',
+      padding: '40px'
+    }}>
+      
+      <h1 style={{ color: 'white', marginBottom: '20px' }}>College ID Cards</h1>
+
+      <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap', justifyContent: 'center' }}>
+        
+        {/* Pehla Student (Props Pass Ho Rahe Hain) */}
+        <IDCard 
+          name="Rahul Sharma"
+          course="BCA - 4th Semester"
+          rollNo="21BCA045"
+          batch="2023-2026"
+          bloodGroup="O+"
+          photo="https://randomuser.me/api/portraits/men/32.jpg"
+        />
+
+        {/* Doosra Student (Same Component, Naya Data) */}
+        <IDCard 
+          name="Narayan Sethi"
+          course="BCA - 4th Semester"
+          rollNo="21BCA012"
+          batch="2023-2026"
+          bloodGroup="B+"
+          photo="https://randomuser.me/api/portraits/men/44.jpg"
+        />
+
+      </div>
     </div>
   );
 }
